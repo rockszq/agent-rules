@@ -11,15 +11,20 @@ Codex 的 `AGENTS.md` 用 Markdown 标题组织即可，无固定编号体系；
 
 ## 本地尾句
 
-`rules.md` 的 `{{LOG_TARGET}}` 替换为：**方案或交付说明**。
+`rules.md` 的「记入工作日志」在 Codex 对应：**方案或交付说明**。
 
 Codex 会话通常以任务包（`agent-tasks/`）或交付说明收尾，检索记录写在那两处，而不是日志文件。
 
-## 同步
+## 接入方式
 
-```bash
-python tools/sync.py --tool codex --out ~/.codex/AGENTS.md
+**推荐**：把仓库链接交给 AI，让它按需读取。
+
+```text
+读 https://github.com/rockszq/agent-rules 的 rules.md，按其中 §4 的要求执行本次任务。
 ```
+
+需要常驻时，把 `rules.md` 正文粘贴进 `~/.codex/AGENTS.md` 的「改动纪律」节附近；
+改版时手工替换，不与仓库副本并行维护两份不同内容。
 
 ## 与 WorkBuddy 的差异
 

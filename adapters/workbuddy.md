@@ -10,25 +10,21 @@
 
 ## 本地尾句
 
-`rules.md` 的 `{{LOG_TARGET}}` 替换为：**当日流水**。
+`rules.md` 的「记入工作日志」在 WorkBuddy 对应：**当日流水**。
 
 WorkBuddy 的当日流水位于 `<项目>/.workbuddy/memory/YYYY-MM-DD.md`，跨项目通用。
 
-## 同步
+## 接入方式
 
-```bash
-python tools/sync.py --tool workbuddy --out ~/.workbuddy/user-<id>-personal/MEMORY.md
+**推荐**：把仓库链接交给 AI，让它按需读取。
+
+```text
+读 https://github.com/rockszq/agent-rules 的 rules.md，按其中 §4 的要求执行本次任务。
 ```
 
-首次接入需手工在目标文件加标记块：
-
-```markdown
-<!-- agent-rules:begin -->
-（此块由 sync.py 生成，勿手改）
-<!-- agent-rules:end -->
-```
-
-标记块之外的段落（个人偏好、平台专属约定、私有知识库指针）保持手写，sync 不会触碰。
+若需要常驻生效（每轮自动注入），把 `rules.md` 正文粘贴进
+`~/.workbuddy/user-<id>-personal/MEMORY.md` 的常驻段；改版时手工替换该段，
+不要与仓库副本并行维护两份不同内容。
 
 ## 预算核对
 

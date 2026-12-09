@@ -11,13 +11,18 @@ Claude Code 每个会话都会全文注入 `CLAUDE.md`，常驻内容对成本�
 
 ## 本地尾句
 
-`rules.md` 的 `{{LOG_TARGET}}` 替换为：**PR 描述或交付说明**。
+`rules.md` 的「记入工作日志」在 Claude Code 对应：**PR 描述或交付说明**。
 
-## 同步
+## 接入方式
 
-```bash
-python tools/sync.py --tool claude-code --out ~/.claude/CLAUDE.md
+**推荐**：把仓库链接交给 AI，让它按需读取。
+
+```text
+读 https://github.com/rockszq/agent-rules 的 rules.md，按其中 §4 的要求执行本次任务。
 ```
+
+需要常驻时，把 `rules.md` 正文粘贴进 `~/.claude/CLAUDE.md`；
+改版时手工替换，不与仓库副本并行维护两份不同内容。
 
 ## 注意事项
 

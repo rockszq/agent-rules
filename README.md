@@ -12,49 +12,51 @@
 | **哑** | 散文规则被违反时没有信号 | 每条规则附「什么算违反」的依据，能机检的优先下沉为门禁 |
 | **漂移** | 同一规则抄进 WorkBuddy、Codex、Claude Code 后各自演化 | 单一真相源 + `tools/sync.py` 生成，共同核心逐字一致 |
 
-## 快速开始
+## 怎么用
+
+三种方式，按侵入程度递增。
+
+**1. 丢链接（推荐）**
+
+```text
+读 https://github.com/rockszq/agent-rules 的 rules.md，按其中 §4 的要求执行本次任务。
+```
+
+AI 只在该任务内加载，用完即忘，不占常驻预算。
+
+**2. 粘贴（常驻生效）**
+
+把 `rules.md` 正文贴进你的常驻指令文件（`MEMORY.md`／`AGENTS.md`／`CLAUDE.md`）。
+规则改版时手工替换这一段——不要与仓库副本并行维护两份不同内容。
+
+**3. clone（长期维护）**
 
 ```bash
 git clone https://github.com/rockszq/agent-rules.git
-cd agent-rules
-
-# 看某工具会生成什么
-python tools/sync.py --tool workbuddy --print
-
-# 写入目标文件（首次需手工加标记块，或 --force 整体覆盖）
-python tools/sync.py --tool workbuddy --out ~/.workbuddy/user-<id>-personal/MEMORY.md
-
-# 只比对，不写入（CI / 本地预检）
-python tools/sync.py --tool workbuddy --out <path> --check
 ```
 
-目标文件里的标记块：
+放在固定路径，让 AI 直接读本地文件，省网络往返；`git pull` 即更新。
 
-```markdown
-<!-- agent-rules:begin -->
-（此块由 sync.py 生成，勿手改）
-<!-- agent-rules:end -->
-```
+## 为什么不用同步脚本
 
-块外内容保持手写——个人偏好、平台专属约定、私有知识库指针都不会被同步覆盖。
+单人、低频（改规则时）、2–3 个工具的场景，同步脚本属于过度工程：它引入标记块概念、需要首次重构、`--force` 还有覆盖风险。收益只是防止两份副本不一致，而这个问题读一遍就能发现。工具变多或团队协作时再引入不迟——脚本在本仓库 git 历史里，需要时可取回。
 
 ## 结构
 
 ```
-rules.md           规则正文（唯一真相源，常驻）
+rules.md           规则正文（唯一真相源，常驻或按需加载）
 rationale.md       每条规则为什么这么定（按需）
-adapters/          各工具的注入位置、预算、本地尾句
+adapters/          各工具的注入位置、预算、日志位置
   workbuddy.md
   codex.md
   claude-code.md
-tools/sync.py      生成与比对
 ```
 
 ## 设计原则
 
 1. **收录判据**：换个项目还要不要遵守？只有「是」才进 `rules.md`；项目路径、命名、工作流、命令原文归该项目。
 2. **三层分离**：规则（做什么）／依据（为什么）／适配（在哪生效）。同一语义只在 `rules.md` 声明一次。
-3. **本地尾句**：跨工具仅一处不同——检索记录写在哪。用 `{{LOG_TARGET}}` 占位，同步时替换。
+3. **本地差异极小**：跨工具仅一处不同——检索记录写在哪；各 `adapters/` 标明对应位置。
 4. **可机检优先**：能被脚本判红的规则，不必靠模型自觉。
 
 ## 不适用的场景
